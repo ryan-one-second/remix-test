@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+    exclude: rootscrollgutter;
+}
+
+@plugin "daisyui/theme" {
+    name: "dark-gray";
+    default: false;
+    prefersdark: false;
+    color-scheme: "dark";
+    --color-base-100: oklch(28.857% 0.023 264.149);
+    --color-base-200: oklch(26.036% 0.019 264.182);
+    --color-base-300: oklch(23.346% 0.018 262.177);
+    --color-base-content: oklch(96% 0.007 247.896);
+    --color-primary: oklch(98% 0.003 247.858);
+    --color-primary-content: oklch(17.226% 0.028 139.549);
+    --color-secondary: oklch(70% 0.04 256.788);
+    --color-secondary-content: oklch(14.675% 0.033 35.353);
+    --color-accent: oklch(81% 0.111 293.571);
+    --color-accent-content: oklch(14.845% 0.026 311.379);
+    --color-neutral: oklch(22.731% 0.02 264.094);
+    --color-neutral-content: oklch(92% 0.013 255.508);
+    --color-info: oklch(80% 0.105 251.813);
+    --color-info-content: oklch(17.215% 0.028 206.182);
+    --color-success: oklch(87% 0.15 154.449);
+    --color-success-content: oklch(17.234% 0.028 166.534);
+    --color-warning: oklch(92% 0.12 95.746);
+    --color-warning-content: oklch(17.232% 0.028 94.818);
+    --color-error: oklch(80% 0.114 19.571);
+    --color-error-content: oklch(16.483% 0.019 33.756);
+    --radius-selector: 0.25rem;
+    --radius-field: 0.25rem;
+    --radius-box: 0.5rem;
+    --size-selector: 0.25rem;
+    --size-field: 0.25rem;
+    --border: 1px;
+    --depth: 0;
+    --noise: 0;
+}
+
+@utility skeleton {
+    @apply bg-base-200;
+}
+
+@source "./components";
+@source "./pages";
+
+@keyframes bell-shake {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(10deg);
+    }
+
+    50% {
+        transform: rotate(-10deg);
+    }
+
+    75% {
+        transform: rotate(10deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+@layer base {
+
+    .monaco-editor,
+    .monaco-editor:focus,
+    .monaco-editor.focused,
+    .monaco-editor .monaco-editor-background {
+        outline: none !important;
+    }
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+details>summary {
+    list-style: none;
+}
+
+details>summary::marker,
+/* Latest Chrome, Edge, Firefox */
+details>summary::-webkit-details-marker
+
+/* Safari */
+    {
+    display: none;
+}
+
+.agent-chip-bg {
+    background-color: rgba(247, 249, 250, 0.3);
+}
+
+.user-chip-bg {
+    background-color: rgb(143, 160, 184, 0.3);
+}
+
+.hover-bg {
+    background-color: rgb(238, 242, 246, 0.1);
+}
+
+.scrollbox {
+    scrollbar-width: thin;
+    overflow-y: scroll;
+    scrollbar-color: transparent transparent;
+}
+
+.scrollbox:hover {
+    scrollbar-color: hsla(var(--color-primary-content), 0.35) transparent;
+}
+
+.scrollbar-thin {
+    scrollbar-width: thin;
+}
+
+.modal-open {
+    scrollbar-color: transparent transparent !important;
+}
