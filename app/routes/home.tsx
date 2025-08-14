@@ -1,6 +1,5 @@
-import type { LoaderFunctionArgs, MetaArgs } from "react-router";
+import { redirect, type LoaderFunctionArgs, type MetaArgs } from "react-router";
 import { Home } from "@app/pages/home";
-import { requireUser } from "@app/services/auth.server";
 
 export function meta({ }: MetaArgs) {
   return [
@@ -10,8 +9,7 @@ export function meta({ }: MetaArgs) {
 }
 
 export async function loader({ request }: LoaderFunctionArgs) {
-  const user = await requireUser(request);
-  return user;
+  return redirect("/dashboard")
 }
 
 export default Home;

@@ -1,8 +1,8 @@
-import clsx from "clsx"
 import React, { useState } from "react"
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowDown2 } from "iconsax-reactjs";
 import { useTranslation } from "react-i18next";
+import { clsx } from "../../utils/clsx"
 
 /**
 * ⚠️ Either `onRowClick` or `renderCollapseRow` may be defined — but not both.

@@ -1,6 +1,5 @@
-import axios, { Axios } from 'axios';
-import { formatApiResult } from '@app/utils/response'; // adjust path
-import type { ApiResponse, IServicePostParams } from '@app/services/types';
+import axios from 'axios';
+import { formatApiResult } from '@app/utils/response';
 import { AuthService } from './auth/service';
 import { GameService } from './game/service';
 import { AgentService } from './agent/service';
@@ -9,7 +8,6 @@ import { StatsService } from './stats/service';
 
 
 class Service {
-    private client: Axios;
     private sessionToken: string | null = null;
     public auth: AuthService;
     public agent: AgentService;
@@ -45,8 +43,6 @@ class Service {
             async error => error
         );
 
-        this.client = instance;
-
         this.auth = new AuthService(instance);
         this.agent = new AgentService(instance);
         this.game = new GameService(instance);
@@ -56,11 +52,6 @@ class Service {
 
     public setSessionToken(token: string | null) {
         this.sessionToken = token;
-    }
-
-    public async post<T = unknown>({ url, data = {}, config = {} }: IServicePostParams) {
-        const response = await this.client.post<ApiResponse<T>>(url, data, config);
-        return response.data;
     }
 }
 

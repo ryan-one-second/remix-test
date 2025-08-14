@@ -97,7 +97,7 @@ export default function DashboardPage() {
                 </div>
 
                 <div className="tooltip" data-tip={t('change_layout')}>
-                    <button className='btn btn-primary' onClick={() => setIsChartActive(prev => !prev)}>
+                    <button className='btn btn-primary' onClick={() => setIsChartActive(prev => !prev)} aria-label={t('change_layout')}>
                         {isChartActive ? <Grid7 /> : <Chart2 />}
                     </button>
                 </div>

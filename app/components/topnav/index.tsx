@@ -1,5 +1,3 @@
-'use client'
-
 import { HamburgerMenu } from 'iconsax-reactjs';
 import LanguageSwitcher from './language-select';
 import Drawer from '@app/components/drawer';
@@ -15,7 +13,11 @@ interface TopNavProps {
 export default function TopNav(props: TopNavProps) {
     return (
         <div className="navbar shadow-sm bg-base-200">
-            <button onClick={props.toggleSidebar} className='btn btn-circle btn-ghost hover:bg-base-content/10 hidden md:flex'>
+            <button
+                onClick={props.toggleSidebar}
+                className='btn btn-circle btn-ghost hover:bg-base-content/10 hidden md:flex'
+                aria-label='drawer'
+            >
                 <HamburgerMenu />
             </button>
 

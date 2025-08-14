@@ -5,10 +5,10 @@ import { useEffect, useRef, useState } from "react"
 import MoneyViewer from "./money-viewer"
 import { useDirection } from "@app/hooks/use-direction"
 import { AnimatePresence, motion } from "framer-motion"
-import clsx from "clsx"
 import { useTranslation } from "react-i18next"
 import { signOut } from "@app/utils/signOut"
 import { Link } from "react-router"
+import { clsx } from "@app/utils/clsx"
 
 export default function ProfileDropdown() {
     const { t } = useTranslation()
@@ -43,6 +43,7 @@ export default function ProfileDropdown() {
                 <button
                     onClick={() => setOpen(prev => !prev)}
                     className="btn btn-circle btn-ghost hover:bg-base-content/10"
+                    aria-label='profile'
                 >
                     <User size={ICON_BASE_SIZE} className="base-content" />
                 </button>

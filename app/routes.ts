@@ -24,6 +24,7 @@ export default [
     index("routes/home.tsx"),
     route("login", "routes/login.tsx"),
     route("logout", "routes/logout.tsx"),
+    route("set-lang", "routes/set-lang.tsx"),
 
     // Dynamically add all navLinks routes
     ...extractRoutes(navLinks).map((href) => {
@@ -33,7 +34,6 @@ export default [
         // Build the matching file path under routes/
         // Example: "/settings/game-specific-settings" => "routes/settings/game-specific-settings.tsx"
         const filePath = `routes/${path}.tsx`;
-        console.log(filePath)
 
         return route(path, filePath);
     }),

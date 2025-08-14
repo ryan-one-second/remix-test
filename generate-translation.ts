@@ -69,43 +69,43 @@ async function getSheetInfo() {
 
         const files = [
             {
-                name: './public/locales/ko/translation.json',
+                name: './locales/ko/translation.json',
                 data: saveKo,
             },
             {
-                name: './public/locales/en/translation.json',
+                name: './locales/en/translation.json',
                 data: saveEn,
             },
             {
-                name: './public/locales/cn/translation.json',
+                name: './locales/cn/translation.json',
                 data: saveCn,
             },
             {
-                name: './public/locales/jp/translation.json',
+                name: './locales/jp/translation.json',
                 data: saveJp,
             },
             {
-                name: './public/locales/vn/translation.json',
+                name: './locales/vn/translation.json',
                 data: saveVn,
             },
             {
-                name: './public/locales/th/translation.json',
+                name: './locales/th/translation.json',
                 data: saveTh,
             },
             {
-                name: './public/locales/id/translation.json',
+                name: './locales/id/translation.json',
                 data: saveId,
             },
             {
-                name: './public/locales/in/translation.json',
+                name: './locales/in/translation.json',
                 data: saveIn,
             },
             {
-                name: './public/locales/pk/translation.json',
+                name: './locales/pk/translation.json',
                 data: savePk,
             },
             {
-                name: './public/locales/pt/translation.json',
+                name: './locales/pt/translation.json',
                 data: savePt,
             },
         ];

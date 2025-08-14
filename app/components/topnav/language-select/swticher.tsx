@@ -1,12 +1,11 @@
-'use client';
-
 import TranslateIcon from '@app/components/custom-icons/translate'
 import { localeNames, type Locale } from '@app/constants/locale'
 import { useDirection } from '@app/hooks/use-direction';
+import { clsx } from '@app/utils/clsx';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import clsx from 'clsx';
+import { useFetcher } from 'react-router';
 
 type Props = {
     defaultValue: string;
@@ -18,18 +17,14 @@ export function LocaleSwitcher({ defaultValue, locales }: Props) {
     const dropdownRef = useRef<HTMLDivElement>(null);
     const direction = useDirection()
     const { i18n } = useTranslation();
+    const fetcher = useFetcher();
 
 
-    function setUserLocale(lng: string) {
-        i18n.changeLanguage(lng);
-        if (typeof window !== 'undefined') {
-            localStorage.setItem('lang', lng);
-        }
-    };
-
-    function onChange(value: string) {
+    function onChange(value: Locale) {
         const locale = value as Locale;
-        setUserLocale(locale);
+        i18n.changeLanguage(locale);
+
+        fetcher.submit({ lang: locale }, { method: "post", action: "/set-lang" });
         setOpen(false);
     }
 
@@ -52,6 +47,7 @@ export function LocaleSwitcher({ defaultValue, locales }: Props) {
             <button
                 onClick={() => setOpen(prev => !prev)}
                 className="btn btn-circle btn-ghost hover:bg-base-content/10"
+                aria-label='translation'
             >
                 <TranslateIcon />
             </button>

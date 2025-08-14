@@ -6,7 +6,6 @@ interface Size {
 }
 
 interface Props {
-    key?: string
     open: boolean
     title?: string
     body: React.ReactNode
@@ -70,7 +69,6 @@ export default function Modal(props: Props) {
     return (
         <dialog
             ref={dialogRef}
-            id={props.key ?? 'open_modal'}
             className="modal"
             onClose={handleDialogClose}
         >

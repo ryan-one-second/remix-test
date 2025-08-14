@@ -14,7 +14,6 @@ export const useAgentStore = create<AgentStore>(
       set({ infoLoading: true })
       try {
         const response = await service.agent.getInfo({})
-        console.log(response)
         const sorted = sortCurrencyData(response.data)
         set({ info: sorted })
       } catch (error) {

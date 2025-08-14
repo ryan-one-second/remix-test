@@ -72,7 +72,7 @@ export async function copyToClipboard(text: string): Promise<void> {
   }
 }
 
-async function generateApiParams(fields: Record<string, string>, apiKey: string): Promise<URLSearchParams> {
+export async function generateApiParams(fields: Record<string, string>, apiKey: string): Promise<URLSearchParams> {
   const paramsWithoutHash = new URLSearchParams(fields);
 
   // Web Crypto does NOT support MD5, so consider using SHA-256 instead

@@ -1,5 +1,5 @@
 import type { AgentRechargeRequestStatus, HelpStatus } from "@app/services/types";
-import clsx from "clsx";
+import { clsx } from "../../utils/clsx"
 
 interface Props {
     status: AgentRechargeRequestStatus | HelpStatus

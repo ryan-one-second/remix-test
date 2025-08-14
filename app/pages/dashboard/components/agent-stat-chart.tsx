@@ -1,5 +1,3 @@
-'use client'
-
 import { ResponsiveContainer, Bar, BarChart, Legend, Tooltip, XAxis, YAxis } from 'recharts';
 import { useEffect } from "react";
 import { useTranslation } from 'react-i18next';

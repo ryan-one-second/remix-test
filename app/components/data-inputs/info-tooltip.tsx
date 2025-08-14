@@ -1,6 +1,6 @@
 import { ICON_BASE_SIZE } from "@app/constants/sizes";
 import { useDirection } from "@app/hooks/use-direction";
-import clsx from "clsx";
+import { clsx } from "../../utils/clsx"
 import { InfoCircle } from "iconsax-reactjs";
 
 

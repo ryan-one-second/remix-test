@@ -25,6 +25,7 @@ export default function Select(props: SelectProps) {
             style={{ minWidth: SELECT_WIDTH }}
             value={value}
             onChange={(e) => onChange(e.target.value)}
+            aria-label={label || t('select_option')}
         >
             {includeAll ? <option key='all' value='all'>{t('all')}</option> : undefined}
             {

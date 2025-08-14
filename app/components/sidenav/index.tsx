@@ -1,9 +1,9 @@
-import clsx from 'clsx';
 import { ICON_BASE_SIZE } from '@app/constants/sizes';
 import { navLinks } from '@app/constants/nav-links';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router';
+import { clsx } from '@app/utils/clsx';
 
 interface SideNavProps {
     isOpen: boolean

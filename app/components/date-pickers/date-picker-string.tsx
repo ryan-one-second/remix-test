@@ -76,6 +76,7 @@ export default function DatePickerString(props: DatePickerNumberProps) {
                             onMonthChange={(m) => setDisplayMonth(m)}
                             selected={tempDate}
                             onSelect={(date) => setTempDate(date ?? undefined)}
+                            startMonth={new Date(now.getFullYear() - 10, 0)}
                             endMonth={new Date(now.getFullYear() + 1, 11, 1)}
                         />
                     </div>

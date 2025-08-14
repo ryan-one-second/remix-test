@@ -1,9 +1,9 @@
 import SideNav from '@app/components/sidenav';
 import TopNav from '@app/components/topnav';
 import { useEffect, useState } from 'react';
-import clsx from 'clsx';
 import { Toaster } from 'react-hot-toast';
 import { useLocation } from 'react-router';
+import { clsx } from './utils/clsx';
 
 export default function LayoutWrapper({ children }: { children: React.ReactNode }) {
     const location = useLocation();

@@ -12,17 +12,7 @@ export function meta({ }: MetaArgs) {
 }
 
 export async function loader({ request }: LoaderFunctionArgs) {
-    const session = await sessionStorage.getSession(request.headers.get("cookie"));
-    const user = session.get("user");
-
-    // If the user is already authenticated redirect to the dashboard
-    if (user && user.session) {
-        return redirect("/")
-    }
-
-    // Otherwise return null to render the login page
-    return Response.json(null);
-
+    return null
 }
 
 export async function action({ request }: ActionFunctionArgs): Promise<Response> {
@@ -30,16 +20,15 @@ export async function action({ request }: ActionFunctionArgs): Promise<Response>
         // we call the method with the name of the strategy we want to use and the
         // request object
         const user = await authenticator.authenticate("user-pass", request);
-        console.log("AUTHENTICATED USER", user);
 
-        const session = await sessionStorage.getSession(
-            request.headers.get("cookie")
-        );
+        const session = await sessionStorage.getSession(request.headers.get("cookie"));
+        const callbackUrl = session.get("callbackUrl") || "/";
 
         session.set("user", user);
+        session.unset("callbackUrl");
 
         // Redirect to the home page after successful login
-        return redirect("/", {
+        return redirect(callbackUrl, {
             headers: {
                 "Set-Cookie": await sessionStorage.commitSession(session),
             },

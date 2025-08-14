@@ -1,10 +1,10 @@
 import { ICON_BASE_SIZE } from "@app/constants/sizes";
 import { navLinks } from "@app/constants/nav-links";
-import clsx from "clsx";
 import { HamburgerMenu } from 'iconsax-reactjs'
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
+import { clsx } from "../../utils/clsx"
 
 export default function Drawer({ title }: { title: string }) {
     const { t } = useTranslation()

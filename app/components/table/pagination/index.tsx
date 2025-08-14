@@ -1,5 +1,3 @@
-'use client'
-
 import { ROWS_PER_PAGE } from "@app/constants/pagination";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -54,6 +52,7 @@ export default function TablePagination(props: Props) {
                     value={rowsPerPage}
                     onChange={handleRowsPerPageChange}
                     className="select w-15 h-8 pl-2 text-base border-none shadow-none"
+                    aria-label={t('select_option')}
                 >
                     {
                         ROWS_PER_PAGE.map(num => (

@@ -1,6 +1,5 @@
-import '../i18n';
-
 import {
+  data,
   isRouteErrorResponse,
   Links,
   Meta,
@@ -12,14 +11,17 @@ import {
   type LinksFunction,
   type LoaderFunctionArgs,
 } from "react-router";
-import { sessionStorage, type User } from "@app/services/session.server"
+import type { User } from "@app/services/session.server"
 import "./app.css";
 import AgentInitializer from "./stores/agent-initializer";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import service from "./services";
 import { useTranslation } from 'react-i18next';
-import LayoutWrapper from "./layout-wrapper";
 import dayPickerStyles from "react-day-picker/dist/style.css?url"
+import { sessionStorage } from "@app/services/session.server";
+import '../i18n';
+
+const LayoutWrapper = lazy(() => import("./layout-wrapper"));
 
 export const links: LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -35,7 +37,7 @@ export const links: LinksFunction = () => [
   {
     rel: "stylesheet",
     href: dayPickerStyles
-  }
+  },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -51,7 +53,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body className="flex h-screen flex-col md:flex-row md:overflow-hidden">
-        <LayoutWrapper>{children}</LayoutWrapper>
+        <Suspense fallback={
+          <div className="flex items-center justify-center w-full h-screen">
+            <span className="loading loading-bars loading-xl"></span>
+          </div>
+        }>
+          <LayoutWrapper>{children}</LayoutWrapper>
+        </Suspense>
         <ScrollRestoration />
         <Scripts />
       </body>
@@ -65,22 +73,24 @@ type LoaderData = {
   lang: string
 };
 
-export async function loader({ request }: LoaderFunctionArgs): Promise<LoaderData> {
+
+export async function loader({ request }: LoaderFunctionArgs) {
   const session = await sessionStorage.getSession(request.headers.get("cookie"));
   const user = session.get("user");
 
   // Get lang from cookie/session if possible
   const lang = session.get("lang") || 'en';
 
-  return {
+  return data({
     isAuthenticated: !!user,
     user,
-    lang
-  }
+    lang,
+  })
 }
 
 export default function App() {
   const { isAuthenticated, user, lang } = useLoaderData<LoaderData>();
+
   const { i18n } = useTranslation();
 
   const [ready, setReady] = useState<boolean>(false);
@@ -99,7 +109,10 @@ export default function App() {
     }
   }, [user]);
 
-  if (!ready) return null;
+  if (!ready) {
+    console.log('Nothing rendered')
+    return null;
+  }
 
   return (
     <AgentInitializer isAuthenticated={isAuthenticated}>

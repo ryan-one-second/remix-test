@@ -16,8 +16,6 @@ export default function DatePickerNumber(props: DatePickerNumberProps) {
     const defaultClassNames = getDefaultClassNames();
     const now = new Date()
 
-    console.log('adad', defaultClassNames)
-
     const { label, timestamp, onAccept } = props
     const [open, setOpen] = useState<boolean>(false)
 
@@ -79,6 +77,7 @@ export default function DatePickerNumber(props: DatePickerNumberProps) {
                             onMonthChange={(m) => setDisplayMonth(m)}
                             selected={tempDate}
                             onSelect={(date) => setTempDate(date ?? undefined)}
+                            startMonth={new Date(now.getFullYear() - 10, 0)}
                             endMonth={new Date(now.getFullYear() + 1, 11, 1)}
                         />
                     </div>

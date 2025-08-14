@@ -23,7 +23,6 @@ export class AgentService {
     public async getInfo(params: AgentInfoParams): Promise<ApiResponse<AgentInfo>> {
         try {
             const response = await this.client.post<ApiResponse<AgentInfo>>(MAIN_API.AGENT.GET_INFO, params)
-            console.log(response)
 
             if (response.data.status === ApiStatusCode.Unauthorized) {
                 await signOut()

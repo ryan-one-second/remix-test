@@ -1,5 +1,5 @@
 import { BUTTON_WIDTH } from "@app/constants/sizes"
-import clsx from "clsx"
+import { clsx } from "../../utils/clsx"
 
 interface Props {
     label: string
@@ -25,6 +25,7 @@ export default function Button(props: Props) {
                 style,
                 size,
             )}
+            aria-label={label}
             style={{ minWidth: BUTTON_WIDTH }}
             disabled={disabled || loading}
             onClick={onClick}
